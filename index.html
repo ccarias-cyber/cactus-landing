@@ -8,44 +8,77 @@
 <meta property="og:title" content="Cactus | Let AI run your office">
 <meta property="og:description" content="Cactus answers every call, books every lead, and goes after the revenue already sitting in your business. Day and night.">
 <meta property="og:image" content="https://ccarias-cyber.github.io/cactus-landing/poster.jpg">
-<meta name="theme-color" content="#16272f">
+<meta name="theme-color" content="#f9f8f4">
 <link rel="icon" href="assets/ico.png">
 <link rel="apple-touch-icon" href="assets/webclip.png">
-<link rel="preload" href="assets/KMR-Apparat-Medium.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/aeonik-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/oncactus-fonts/apparat-bold.latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/oncactus-fonts/aeonik-regular.latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:"Kmr Apparat";src:url(assets/KMR-Apparat-Light.woff2) format("woff2");font-weight:300;font-display:swap}
-@font-face{font-family:"Kmr Apparat";src:url(assets/KMR-Apparat-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Kmr Apparat";src:url(assets/KMR-Apparat-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:"Aeonik";src:url(assets/aeonik-regular.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Aeonik";src:url(assets/aeonik-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"KMR Apparat";src:url(assets/oncactus-fonts/apparat-medium.latin.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"KMR Apparat";src:url(assets/oncactus-fonts/apparat-bold.latin.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Kmr Apparat";src:url(assets/oncactus-fonts/apparat-medium.latin.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Kmr Apparat";src:url(assets/oncactus-fonts/apparat-bold.latin.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Aeonik";src:url(assets/oncactus-fonts/aeonik-regular.latin.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Aeonik";src:url(assets/oncactus-fonts/aeonik-bold.latin.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{
-  --bg:#16272f; --nav:#2b3c44; --clay:#d66346; --clay-border:#da6b4f;
-  --head:#d5d9da; --text:#f9f8f4db; --muted:#f9f8f4ad; --line:#f9f8f41f;
-  --blue:#38a2bc; --yellow:#f2b53d; --purple:#9462db;
+  --sand:#f9f8f4; --sand-deep:#efede4; --slate:#0d2930; --slate-soft:#3a5158; --mute:#55666b;
+  --clay:#d66346; --clay-hover:#bc573e; --clay-deep:#a8432b; --clay-light:#e38a65; --clay-tint:#fbedea;
+  --paper:#ffffff; --marigold:#f2b53d; --ocean:#38a2bc; --violet:#9462db;
+  --on-ink:#c9d3d5; --on-ink-mute:#a9b6b9;
+  --title:"KMR Apparat","Kmr Apparat",Aeonik,Arial,sans-serif;
+  --body-font:Aeonik,Arial,sans-serif;
+  --fs-display:clamp(2.75rem,6vw,5.5rem); --fs-h1:clamp(2.5rem,4.6vw,4rem); --fs-h2:clamp(2rem,3.4vw,3rem);
+  --fs-h3:clamp(1.375rem,2vw,1.75rem); --fs-h4:1.1875rem; --fs-body:1.0625rem; --fs-small:.875rem; --fs-label:.78125rem;
+  --r-btn:12px; --bw-btn:2.5px;
+  --shadow-btn:4px 4px 0 var(--slate); --shadow-btn-hover:6px 6px 0 var(--slate); --shadow-btn-press:1px 1px 0 var(--slate);
+  --shadow-btn-ink:4px 4px 0 var(--clay);
+  --bg:var(--sand); --nav:var(--sand); --head:var(--slate); --text:var(--slate); --muted:var(--mute);
+  --line:#0d29301f; --clay-border:var(--slate);
+  --blue:var(--ocean); --yellow:var(--marigold); --purple:var(--violet);
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Aeonik,Arial,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--sand);color:var(--slate);font:400 var(--fs-body)/1.6 var(--body-font);-webkit-font-smoothing:antialiased}
 a{color:inherit}
+button,input,select,textarea{font:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 24px}
 
-/* Header */
-.nav{position:sticky;top:0;z-index:20;background:var(--nav);border-bottom:1px solid var(--line)}
-.nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:none;padding-left:24px;padding-right:0}
-.logo{display:inline-flex;color:#f9f8f4}
+/* Header — oncactus .hdr on --sand */
+.nav{position:sticky;top:0;z-index:20;background:var(--sand);border-bottom:2px solid var(--slate)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px;max-width:none;padding-left:24px;padding-right:24px}
+.logo{display:inline-flex;color:var(--slate)}
 .logo-svg{height:26px;width:auto;display:block}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;color:var(--clay);border:.5px solid var(--clay-border);background:transparent;text-transform:uppercase;letter-spacing:.04em;font:400 14px/14px Aeonik,Arial,sans-serif;text-decoration:none;transition:color .4s,background-color .4s;cursor:pointer}
-.btn:hover,.btn:focus-visible{color:#fff;background:var(--clay)}
-.chev{width:7px;height:7px;border-top:1.5px solid;border-right:1.5px solid;transform:rotate(45deg)}
-.nav .btn{height:64px;padding:0 40px;border-top:0;border-bottom:0;border-right:0}
 
-/* Hero */
-.hero{padding:44px 0 40px;text-align:center}
-.eyebrow{font:400 13px/1 Aeonik,Arial,sans-serif;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin:0 0 18px}
-.eyebrow b{color:var(--clay);font-weight:400}
-h1{margin:0 auto 28px;max-width:1100px;color:var(--head);font-family:"Kmr Apparat",Arial,sans-serif;font-weight:500;letter-spacing:-.02em;line-height:1.05;font-size:clamp(34px,3.7vw,56px)}
-h1 em{color:var(--clay);font-style:normal}
+/* Buttons — oncactus .btn / .btn-primary / .btn-paper / .btn-ink */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:13px 24px;font:700 var(--fs-h4)/1 var(--body-font);text-decoration:none;border:var(--bw-btn) solid var(--slate);border-radius:var(--r-btn);box-shadow:var(--shadow-btn);background:var(--paper);color:var(--slate);transition:transform .12s ease,box-shadow .12s ease,background-color .12s;cursor:pointer}
+.btn:hover,.btn:focus-visible{transform:translate(-2px,-2px);box-shadow:var(--shadow-btn-hover)}
+.btn:active{transform:translate(3px,3px);box-shadow:var(--shadow-btn-press)}
+.btn:disabled{opacity:.35;cursor:not-allowed;transform:none;box-shadow:var(--shadow-btn)}
+.btn-primary{background:var(--clay);color:var(--paper)}
+.btn-primary:hover:not(:disabled),.btn-primary:focus-visible:not(:disabled){background:var(--clay-hover)}
+.btn-paper{background:var(--paper);color:var(--slate)}
+.btn-ink{background:var(--slate);color:var(--paper);box-shadow:var(--shadow-btn-ink)}
+.btn-ink:hover:not(:disabled){background:var(--slate-soft)}
+.ink .btn{border-color:var(--sand);box-shadow:var(--shadow-btn-ink)}
+.ink .btn:hover:not(:disabled){box-shadow:6px 6px 0 var(--clay)}
+.btn .arr{display:inline-block;transition:transform .15s}
+.btn .arr-back{transform:scaleX(-1)}
+.btn:hover:not(:disabled) .arr{transform:translate(4px) rotate(-8deg)}
+.btn:hover:not(:disabled) .arr-back{transform:scaleX(-1) translate(4px) rotate(-8deg)}
+/* Buttons sit on the paper card, so use the light-surface shadow even inside .ink */
+.assess-card .btn{border-color:var(--slate);box-shadow:var(--shadow-btn)}
+.assess-card .btn:hover:not(:disabled){box-shadow:var(--shadow-btn-hover)}
+.assess-card .btn:disabled{box-shadow:var(--shadow-btn)}
+.chev{width:7px;height:7px;border-top:1.5px solid;border-right:1.5px solid;transform:rotate(45deg)}
+
+/* Hero — sits on page sand, same clay radial as oncactus hero */
+.hero{padding:44px 0 40px;text-align:center;background:radial-gradient(circle at 78% 40%,color-mix(in srgb,var(--clay) 16%,transparent),transparent 42%)}
+.eyebrow,.faq .step,.cases .step,.predemo-step,.assess-kicker,.kicker{display:inline-flex;align-items:center;justify-content:center;gap:12px;font:700 var(--fs-label)/1.2 var(--body-font);letter-spacing:.14em;text-transform:uppercase;color:var(--clay-deep);margin:0 0 20px}
+.ink .predemo-step,.ink .assess-kicker,.ink .kicker,.ink .eyebrow{color:var(--clay-light)}
+.eyebrow b{color:var(--clay-deep);font-weight:700}
+h1,h2,h3,h4{font-family:var(--title);font-weight:700;letter-spacing:-.03em;line-height:1.04;text-wrap:balance}
+h1{margin:0 auto 28px;max-width:1100px;color:var(--head);font-size:var(--fs-h1)}
+h1 em,h2 em{color:var(--clay);font-style:normal}
 
 .video-shell{position:relative;margin:0 auto;width:min(100%, 1120px, calc((100svh - 290px) * 16 / 9));min-width:min(100%,640px)}
 .video-frame{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#3a474d linear-gradient(135deg,#46545a,#2f3b41);box-shadow:0 0 0 1px var(--line),0 30px 80px -20px rgba(0,0,0,.6)}
@@ -53,7 +86,7 @@ h1 em{color:var(--clay);font-style:normal}
 .sound{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:14px;padding:14px 26px 14px 14px;border:0;border-radius:999px;background:rgba(22,39,47,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#f9f8f4;font:700 15px/1 Aeonik,Arial,sans-serif;letter-spacing:.02em;cursor:pointer;box-shadow:0 0 0 1px var(--line),0 10px 30px rgba(0,0,0,.35);transition:transform .25s,background .25s}
 .sound:hover{background:rgba(214,99,70,.95);transform:translate(-50%,-50%) scale(1.04)}
 .sound .ic{width:48px;height:48px;border-radius:50%;background:var(--clay);display:grid;place-items:center;flex:none}
-.sound:hover .ic{background:#16272f}
+.sound:hover .ic{background:var(--slate)}
 .sound svg{width:20px;height:20px;fill:#fff}
 .sound .ring{position:absolute;left:14px;top:14px;width:48px;height:48px;border-radius:50%;box-shadow:0 0 0 0 rgba(214,99,70,.6);animation:pulse 2s infinite}
 @keyframes pulse{to{box-shadow:0 0 0 18px rgba(214,99,70,0)}}
@@ -80,7 +113,7 @@ h1 em{color:var(--clay);font-style:normal}
 /* Pam */
 .pam{padding:110px 0}
 .pam-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
-h2{margin:0 0 20px;color:var(--head);font-family:"Kmr Apparat",Arial,sans-serif;font-weight:500;letter-spacing:-.02em;line-height:1;font-size:clamp(34px,4.6vw,60px)}
+h2{margin:0 0 20px;color:var(--head);font-family:var(--title);font-weight:700;letter-spacing:-.03em;line-height:1.04;font-size:var(--fs-h2)}
 h2 em{color:var(--clay);font-style:normal}
 .pam p{color:var(--muted);margin:0;font-size:clamp(18px,1.6vw,21px)}
 .list{list-style:none;margin:0;padding:0}
@@ -91,17 +124,17 @@ h2 em{color:var(--clay);font-style:normal}
 .crm strong{color:var(--head);font-weight:400}
 
 /* Final CTA */
-.final{padding:110px 0;background:#1b2f38;border-top:1px solid var(--line);text-align:center;overflow:hidden}
+.final{padding:110px 0;background:var(--slate);border-top:1px solid var(--line);text-align:center;overflow:hidden}
 .mascot{width:220px;max-width:60%;height:auto;margin:0 auto 28px;display:block;animation:float 6s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-10px)}}
 @media (prefers-reduced-motion:reduce){.mascot{animation:none}}
 .final .cta-row{margin-top:36px}
 
-footer{padding:32px 0;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer{padding:48px 0 24px;border-top:4px solid var(--clay);font-size:var(--fs-small);color:var(--on-ink-mute)}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
 .foot nav{display:flex;gap:22px;flex-wrap:wrap}
 .foot a{text-decoration:none}
-.foot a:hover{color:var(--clay)}
+.foot a{color:var(--sand)}.foot a:hover{color:var(--clay);text-decoration:underline;text-underline-offset:4px}
 
 @media (max-width:991px){
   .pam-grid{grid-template-columns:1fr;gap:40px}
@@ -130,10 +163,10 @@ footer{padding:32px 0;border-top:1px solid var(--line);font-size:14px;color:var(
 
 /* Booked hero sub */
 h1{margin-bottom:14px}
-.hero-sub{margin:0 auto 30px;color:var(--muted);font-size:clamp(17px,1.5vw,20px)}
+.hero-sub{margin:0 auto 30px;color:var(--mute);font-size:var(--fs-body);line-height:1.6}
 /* FAQ shorts */
 .faq{padding:100px 0;text-align:center}
-.faq .step{font:400 14px/1 Aeonik,Arial,sans-serif;text-transform:uppercase;letter-spacing:.14em;color:var(--clay);margin:0 0 48px}
+.faq .step{margin:0 0 48px}
 .shorts{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;max-width:1120px;margin:0 auto}
 .short{text-align:left}
 .short-frame{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#3a474d linear-gradient(160deg,#46545a,#2a363c);box-shadow:0 0 0 1px var(--line),0 20px 50px -20px rgba(0,0,0,.55);display:grid;place-items:center}
@@ -141,11 +174,11 @@ h1{margin-bottom:14px}
 .short-frame .ph{width:56px;height:56px;border-radius:50%;background:rgba(214,99,70,.9);display:grid;place-items:center}
 .short-frame .ph svg{width:22px;height:22px;fill:#fff;margin-left:3px}
 .short-frame .len{position:absolute;right:10px;bottom:10px;padding:5px 9px;border-radius:999px;background:rgba(22,39,47,.8);color:#f9f8f4;font-size:12px}
-.short h3{margin:14px 2px 0;color:var(--head);font:500 18px/1.3 "Kmr Apparat",Arial,sans-serif}
+.short h3{margin:14px 2px 0;color:var(--head);font:700 var(--fs-h4)/1.25 var(--title);letter-spacing:-.01em}
 @media (max-width:991px){.shorts{grid-template-columns:repeat(2,1fr)}}
 /* Case studies */
 .cases{padding:0 0 100px;text-align:center}
-.cases .step{font:400 14px/1 Aeonik,Arial,sans-serif;text-transform:uppercase;letter-spacing:.14em;color:var(--clay);margin:0 0 48px}
+.cases .step{margin:0 0 48px}
 .case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1120px;margin:0 auto}
 .case{text-align:left}
 .case-frame{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#3a474d linear-gradient(160deg,#46545a,#2a363c);box-shadow:0 0 0 1px var(--line),0 20px 50px -20px rgba(0,0,0,.55);display:grid;place-items:center}
@@ -156,10 +189,11 @@ h1{margin-bottom:14px}
 .case p{margin:0 2px;color:var(--muted);font-size:15px}
 @media (max-width:991px){.case-grid{grid-template-columns:1fr;max-width:560px}}
 /* Alternating light sections */
-.light{background:#fff;--head:#16272f;--text:#2b3c44;--muted:#16272fa6;--line:#16272f1f;color:var(--text)}
-.light .eyebrow b{color:var(--clay)}
-/* oncactus.com .sand section band: --sand-deep #efede4 */
-.sand{background:#efede4;--head:#16272f;--text:#2b3c44;--muted:#16272fa6;--line:#16272f1f;color:var(--text)}
+.light{background:var(--paper);--head:var(--slate);--text:var(--slate);--muted:var(--mute);--line:#0d29301f;color:var(--text)}
+.light .eyebrow b{color:var(--clay-deep)}
+.sand{background:var(--sand-deep);--head:var(--slate);--text:var(--slate);--muted:var(--mute);--line:#0d29301f;color:var(--text)}
+.ink{background:var(--slate);color:var(--sand);--head:var(--sand);--text:var(--on-ink);--muted:var(--on-ink-mute);--line:#f9f8f41f}
+
 .cases{padding-top:100px}
 /* Gallery */
 .gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;grid-auto-flow:dense;gap:16px;max-width:1120px;margin:0 auto}
@@ -175,8 +209,8 @@ h1{margin-bottom:14px}
 .g .cap small{display:block;font:400 12px/1.4 Aeonik,Arial,sans-serif;color:#f9f8f4b3;text-transform:uppercase;letter-spacing:.1em;margin-bottom:2px}
 .g.quote{background:#f4efe9;place-items:start;padding:24px}
 .g.quote .qm{font:500 56px/0.8 "Kmr Apparat",Arial,sans-serif;color:var(--clay)}
-.g.quote p{margin:8px 0 0;color:#16272f;font:500 18px/1.35 "Kmr Apparat",Arial,sans-serif}
-.g.quote span{position:absolute;left:24px;bottom:20px;color:#16272fa6;font-size:13px}
+.g.quote p{margin:8px 0 0;color:var(--slate);font:700 var(--fs-h4)/1.35 var(--title)}
+.g.quote span{position:absolute;left:24px;bottom:20px;color:#0d2930a6;font-size:13px}
 @media (max-width:991px){.gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px}}
 @media (max-width:560px){.gallery{grid-template-columns:1fr;grid-auto-rows:200px}.g.big,.g.wide{grid-column:span 1}}
 /* 2x2 grid */
@@ -214,52 +248,44 @@ h1{margin-bottom:14px}
 .tq-by span{display:block}
 .tq-by b{color:var(--clay);font-weight:600}
 .tmonials{margin-top:72px;text-align:center}
-.tmonials h3{margin:0 0 36px;color:var(--head);font-family:"Kmr Apparat",Arial,sans-serif;font-weight:500;letter-spacing:-.02em;line-height:1.1;font-size:clamp(26px,2.8vw,36px)}
+.tmonials h3{margin:0 0 36px;color:var(--head);font-family:var(--title);font-weight:700;letter-spacing:-.03em;line-height:1.04;font-size:var(--fs-h3)}
 .cover-by{display:block;margin-top:10px;color:#fff;opacity:.8;font:400 13px/1.35 Aeonik,Arial,sans-serif;letter-spacing:.01em;text-shadow:0 1px 8px rgba(0,0,0,.35);max-width:95%}
 
 /* Pre-demo questionnaire — 21-point assessment */
-.predemo{padding:88px 0 100px;background:var(--bg);text-align:center}
-.predemo h2{margin:0 auto 18px;max-width:920px;color:#fff;font-size:clamp(30px,4.2vw,52px);line-height:1.08}
-.predemo-step{margin:0 auto 40px;max-width:720px;color:var(--yellow);font:500 13px/1.5 Aeonik,Arial,sans-serif;text-transform:uppercase;letter-spacing:.12em}
+.predemo{padding:88px 0 100px;text-align:center}
+.predemo h2{margin:0 auto 18px;max-width:920px;color:var(--sand);font-size:var(--fs-h2);line-height:1.04}
+.predemo-step{margin:0 auto 40px;max-width:720px}
 .assess-card{position:relative;max-width:680px;margin:0 auto;background:#fff;border-radius:20px;padding:44px 40px 28px;box-shadow:0 24px 60px -24px rgba(0,0,0,.45);text-align:left;overflow:hidden;min-height:420px;display:flex;flex-direction:column}
-.assess-progress{position:absolute;top:0;left:0;right:0;height:5px;background:#16272f14}
+.assess-progress{position:absolute;top:0;left:0;right:0;height:5px;background:#0d293014}
 .assess-progress span{display:block;height:100%;width:0;background:var(--clay);transition:width .3s ease}
-.assess-kicker{margin:0 0 14px;color:#16272f99;font:500 12px/1 Aeonik,Arial,sans-serif;text-transform:uppercase;letter-spacing:.14em}
-.assess-q{margin:0 0 28px;color:#16272f;font:500 clamp(22px,2.2vw,28px)/1.3 "Kmr Apparat",Arial,sans-serif;letter-spacing:-.02em}
+.assess-kicker{margin:0 0 14px;color:var(--mute)}
+.assess-q{margin:0 0 28px;color:var(--slate);font:700 var(--fs-h3)/1.12 var(--title);letter-spacing:-.02em}
 .assess-choices{display:flex;flex-direction:column;gap:12px}
-.assess-choice{display:flex;align-items:center;gap:14px;margin:0;padding:16px 18px;border:1.5px solid #16272f22;border-radius:12px;cursor:pointer;color:#16272f;font:400 18px/1 Aeonik,Arial,sans-serif;background:#fff;transition:border-color .2s,background-color .2s,box-shadow .2s;user-select:none}
+.assess-choice{display:flex;align-items:center;gap:14px;margin:0;padding:16px 18px;border:1.5px solid #0d293022;border-radius:12px;cursor:pointer;color:var(--slate);font:400 18px/1 Aeonik,Arial,sans-serif;background:#fff;transition:border-color .2s,background-color .2s,box-shadow .2s;user-select:none}
 .assess-choice:hover{border-color:var(--clay-border)}
 .assess-choice:has(input:focus-visible){box-shadow:0 0 0 3px rgba(214,99,70,.18)}
 .assess-choice:has(input:checked){border-color:var(--clay);background:rgba(214,99,70,.08)}
-.assess-choice input{appearance:none;-webkit-appearance:none;width:22px;height:22px;margin:0;border:2px solid #16272f44;border-radius:50%;flex:none;display:grid;place-items:center;background:#fff;transition:border-color .2s}
+.assess-choice input{appearance:none;-webkit-appearance:none;width:22px;height:22px;margin:0;border:2px solid #0d293044;border-radius:50%;flex:none;display:grid;place-items:center;background:#fff;transition:border-color .2s}
 .assess-choice input:checked{border-color:var(--clay)}
 .assess-choice input:checked::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--clay)}
-.assess-nav{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:32px}
-.assess-back,.assess-next{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;cursor:pointer;padding:0;transition:transform .2s,background-color .2s,border-color .2s,opacity .2s}
-.assess-back{background:#fff;border:1.5px solid #16272f33;color:#16272f}
-.assess-back:hover:not(:disabled){border-color:var(--clay);color:var(--clay)}
-.assess-next{background:var(--clay);border:0;color:#fff}
-.assess-next:hover:not(:disabled){background:#c4563b;transform:scale(1.04)}
-.assess-back:disabled,.assess-next:disabled{opacity:.35;cursor:not-allowed;transform:none}
-.assess-back svg,.assess-next svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.assess-nav{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:32px;gap:16px}
+.assess-card .btn{min-width:56px}
+.assess-submit{margin-left:auto}
 .assess-fields{display:flex;flex-direction:column;gap:16px;margin-bottom:8px}
 .assess-fields .q{display:flex;flex-direction:column;gap:8px}
-.assess-fields label{font:400 14px/1.3 Aeonik,Arial,sans-serif;color:#16272f}
+.assess-fields label{font:700 var(--fs-label)/1.3 var(--body-font);letter-spacing:.14em;text-transform:uppercase;color:var(--slate)}
 .assess-fields .req{color:var(--clay)}
-.assess-fields input{width:100%;height:48px;padding:0 14px;border:1px solid #16272f33;border-radius:10px;background:#fff;color:#16272f;font:400 16px/1.4 Aeonik,Arial,sans-serif}
+.assess-fields input{width:100%;height:48px;padding:0 14px;border:1px solid #0d293033;border-radius:10px;background:#fff;color:var(--slate);font:400 16px/1.4 Aeonik,Arial,sans-serif}
 .assess-fields input:focus{outline:none;border-color:var(--clay);box-shadow:0 0 0 3px rgba(214,99,70,.18)}
-.assess-fields input::placeholder{color:#16272f66}
-.assess-submit{display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 26px;border:0;border-radius:999px;background:var(--clay);color:#fff;font:400 14px/1 Aeonik,Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;transition:background-color .2s,transform .2s}
-.assess-submit:hover{background:#c4563b;transform:scale(1.02)}
-.assess-score{margin:0 0 12px;color:#16272f;font:500 clamp(32px,4vw,44px)/1.1 "Kmr Apparat",Arial,sans-serif;letter-spacing:-.03em}
+.assess-fields input::placeholder{color:#0d293066}
+.assess-score{margin:0 0 12px;color:var(--slate);font:700 var(--fs-h2)/1.1 var(--title);letter-spacing:-.03em}
 .assess-score em{color:var(--clay);font-style:normal}
-.assess-thanks-copy{margin:0;color:#16272f99;font:400 18px/1.5 Aeonik,Arial,sans-serif}
+.assess-thanks-copy{margin:0;color:var(--mute);font:400 var(--fs-body)/1.6 var(--body-font)}
 @media (max-width:700px){
   .predemo{padding:64px 0 80px}
   .assess-card{padding:36px 22px 22px;min-height:380px;border-radius:16px}
   .assess-choice{padding:14px 14px;font-size:17px}
-  .assess-back,.assess-next{width:48px;height:48px}
-  .assess-submit{width:auto;flex:1;margin-left:16px}
+  .assess-nav .btn{flex:1}
 }
 </style>
 </head>
@@ -271,7 +297,7 @@ h1{margin-bottom:14px}
 </header>
 
 <main>
-  <section class="hero light">
+  <section class="hero">
     <div class="wrap">
       <p class="eyebrow"><b>&#10003; You're all set</b></p>
       <h1>Your Cactus Introduction Call <em>is Booked</em></h1>
@@ -293,7 +319,7 @@ h1{margin-bottom:14px}
   </section>
 
 
-  <section class="predemo" id="predemo">
+  <section class="predemo ink" id="predemo">
     <div class="wrap">
       <h2>21-Point Growth Readiness Assessment</h2>
       <p class="predemo-step" id="assess-step">STEP 1: Answer each question with a simple YES or NO.</p>
@@ -325,11 +351,11 @@ h1{margin-bottom:14px}
               </label>
             </div>
             <div class="assess-nav">
-              <button type="button" class="assess-back" id="assess-back" aria-label="Previous question" disabled>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+              <button type="button" class="btn btn-paper" id="assess-back" aria-label="Previous question" disabled>
+                <span class="arr arr-back" aria-hidden="true">→</span>
               </button>
-              <button type="button" class="assess-next" id="assess-next" aria-label="Next question" disabled>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+              <button type="button" class="btn btn-primary" id="assess-next" disabled>
+                Next<span class="arr" aria-hidden="true">→</span>
               </button>
             </div>
           </div>
@@ -352,10 +378,10 @@ h1{margin-bottom:14px}
               </div>
             </div>
             <div class="assess-nav">
-              <button type="button" class="assess-back" id="assess-contact-back" aria-label="Previous question">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+              <button type="button" class="btn btn-paper" id="assess-contact-back" aria-label="Previous question">
+                <span class="arr arr-back" aria-hidden="true">→</span>
               </button>
-              <button class="assess-submit" type="submit">See my results</button>
+              <button class="btn btn-primary" type="submit">See my results<span class="arr" aria-hidden="true">→</span></button>
             </div>
           </div>
 
@@ -382,7 +408,7 @@ h1{margin-bottom:14px}
     </div>
   </section>
 
-  <section class="cases light" id="case-studies">
+  <section class="cases" id="case-studies">
     <div class="wrap">
       <h2>Case Studies and <em>Testimonials</em></h2>
       <p class="step">Step 3: Review our results</p>
@@ -407,7 +433,7 @@ h1{margin-bottom:14px}
 
 </main>
 
-<footer>
+<footer class="ink">
   <div class="wrap foot">
     <span>© Cravd Inc. 2026. All rights reserved.</span>
     <nav>
