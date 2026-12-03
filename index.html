@@ -214,6 +214,51 @@ h1{margin-bottom:14px}
 .tmonials{margin-top:72px;text-align:center}
 .tmonials h3{margin:0 0 36px;color:var(--head);font-family:"Kmr Apparat",Arial,sans-serif;font-weight:500;letter-spacing:-.02em;line-height:1.1;font-size:clamp(26px,2.8vw,36px)}
 .cover-by{display:block;margin-top:10px;color:#fff;opacity:.8;font:400 13px/1.35 Aeonik,Arial,sans-serif;letter-spacing:.01em;text-shadow:0 1px 8px rgba(0,0,0,.35);max-width:95%}
+
+/* Pre-demo questionnaire — 21-point assessment */
+.predemo{padding:88px 0 100px;background:var(--bg);text-align:center}
+.predemo h2{margin:0 auto 18px;max-width:920px;color:#fff;font-size:clamp(30px,4.2vw,52px);line-height:1.08}
+.predemo-step{margin:0 auto 40px;max-width:720px;color:var(--yellow);font:500 13px/1.5 Aeonik,Arial,sans-serif;text-transform:uppercase;letter-spacing:.12em}
+.assess-card{position:relative;max-width:680px;margin:0 auto;background:#fff;border-radius:20px;padding:44px 40px 28px;box-shadow:0 24px 60px -24px rgba(0,0,0,.45);text-align:left;overflow:hidden;min-height:420px;display:flex;flex-direction:column}
+.assess-progress{position:absolute;top:0;left:0;right:0;height:5px;background:#16272f14}
+.assess-progress span{display:block;height:100%;width:0;background:var(--clay);transition:width .3s ease}
+.assess-kicker{margin:0 0 14px;color:#16272f99;font:500 12px/1 Aeonik,Arial,sans-serif;text-transform:uppercase;letter-spacing:.14em}
+.assess-q{margin:0 0 28px;color:#16272f;font:500 clamp(22px,2.2vw,28px)/1.3 "Kmr Apparat",Arial,sans-serif;letter-spacing:-.02em}
+.assess-choices{display:flex;flex-direction:column;gap:12px}
+.assess-choice{display:flex;align-items:center;gap:14px;margin:0;padding:16px 18px;border:1.5px solid #16272f22;border-radius:12px;cursor:pointer;color:#16272f;font:400 18px/1 Aeonik,Arial,sans-serif;background:#fff;transition:border-color .2s,background-color .2s,box-shadow .2s;user-select:none}
+.assess-choice:hover{border-color:var(--clay-border)}
+.assess-choice:has(input:focus-visible){box-shadow:0 0 0 3px rgba(214,99,70,.18)}
+.assess-choice:has(input:checked){border-color:var(--clay);background:rgba(214,99,70,.08)}
+.assess-choice input{appearance:none;-webkit-appearance:none;width:22px;height:22px;margin:0;border:2px solid #16272f44;border-radius:50%;flex:none;display:grid;place-items:center;background:#fff;transition:border-color .2s}
+.assess-choice input:checked{border-color:var(--clay)}
+.assess-choice input:checked::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--clay)}
+.assess-nav{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:32px}
+.assess-back,.assess-next{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;cursor:pointer;padding:0;transition:transform .2s,background-color .2s,border-color .2s,opacity .2s}
+.assess-back{background:#fff;border:1.5px solid #16272f33;color:#16272f}
+.assess-back:hover:not(:disabled){border-color:var(--clay);color:var(--clay)}
+.assess-next{background:var(--clay);border:0;color:#fff}
+.assess-next:hover:not(:disabled){background:#c4563b;transform:scale(1.04)}
+.assess-back:disabled,.assess-next:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.assess-back svg,.assess-next svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.assess-fields{display:flex;flex-direction:column;gap:16px;margin-bottom:8px}
+.assess-fields .q{display:flex;flex-direction:column;gap:8px}
+.assess-fields label{font:400 14px/1.3 Aeonik,Arial,sans-serif;color:#16272f}
+.assess-fields .req{color:var(--clay)}
+.assess-fields input{width:100%;height:48px;padding:0 14px;border:1px solid #16272f33;border-radius:10px;background:#fff;color:#16272f;font:400 16px/1.4 Aeonik,Arial,sans-serif}
+.assess-fields input:focus{outline:none;border-color:var(--clay);box-shadow:0 0 0 3px rgba(214,99,70,.18)}
+.assess-fields input::placeholder{color:#16272f66}
+.assess-submit{display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 26px;border:0;border-radius:999px;background:var(--clay);color:#fff;font:400 14px/1 Aeonik,Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;transition:background-color .2s,transform .2s}
+.assess-submit:hover{background:#c4563b;transform:scale(1.02)}
+.assess-score{margin:0 0 12px;color:#16272f;font:500 clamp(32px,4vw,44px)/1.1 "Kmr Apparat",Arial,sans-serif;letter-spacing:-.03em}
+.assess-score em{color:var(--clay);font-style:normal}
+.assess-thanks-copy{margin:0;color:#16272f99;font:400 18px/1.5 Aeonik,Arial,sans-serif}
+@media (max-width:700px){
+  .predemo{padding:64px 0 80px}
+  .assess-card{padding:36px 22px 22px;min-height:380px;border-radius:16px}
+  .assess-choice{padding:14px 14px;font-size:17px}
+  .assess-back,.assess-next{width:48px;height:48px}
+  .assess-submit{width:auto;flex:1;margin-left:16px}
+}
 </style>
 </head>
 <body>
@@ -242,6 +287,83 @@ h1{margin-bottom:14px}
         </div>
       </div>
 
+    </div>
+  </section>
+
+
+  <section class="predemo" id="predemo">
+    <div class="wrap">
+      <h2>21-Point Growth Readiness Assessment</h2>
+      <p class="predemo-step" id="assess-step">STEP 1: Answer each question with a simple YES or NO.</p>
+
+      <!--
+        TODO: Connect this form to a backend before going live.
+        Leave action as "#" until a service is approved. Good options:
+          - Formspree: form action="https://formspree.io/f/<id>" (email notifications, free tier)
+          - FormSubmit: form action="https://formsubmit.co/<email>" (no account required)
+          - Google Sheets: a short Apps Script web app that appends a row, or Formspree/Make to Sheets
+        Do not enable a third-party service until Chris approves it. Until then, submit is
+        handled client-side only (thank-you + score; no data is sent).
+      -->
+      <form class="predemo-form" id="predemo-form" action="#" method="post">
+        <div class="assess-card" id="assess-card">
+          <div class="assess-progress" aria-hidden="true"><span id="assess-bar"></span></div>
+
+          <div id="assess-question-view">
+            <p class="assess-kicker" id="assess-kicker">QUESTION 1</p>
+            <p class="assess-q" id="assess-q"></p>
+            <div class="assess-choices" role="radiogroup" aria-labelledby="assess-q">
+              <label class="assess-choice">
+                <input type="radio" name="assess-answer" value="yes">
+                <span>Yes</span>
+              </label>
+              <label class="assess-choice">
+                <input type="radio" name="assess-answer" value="no">
+                <span>No</span>
+              </label>
+            </div>
+            <div class="assess-nav">
+              <button type="button" class="assess-back" id="assess-back" aria-label="Previous question" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+              </button>
+              <button type="button" class="assess-next" id="assess-next" aria-label="Next question" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div id="assess-contact-view" hidden>
+            <p class="assess-kicker">LAST STEP</p>
+            <p class="assess-q">A few details so we can tailor your demo.</p>
+            <div class="assess-fields">
+              <div class="q">
+                <label for="q-name">Your name <span class="req">*</span></label>
+                <input id="q-name" name="name" type="text" autocomplete="name" required placeholder="First and last">
+              </div>
+              <div class="q">
+                <label for="q-company">Company <span class="req">*</span></label>
+                <input id="q-company" name="company" type="text" autocomplete="organization" required placeholder="Business name">
+              </div>
+              <div class="q">
+                <label for="q-contact">Best phone or email <span class="req">*</span></label>
+                <input id="q-contact" name="contact" type="text" autocomplete="on" required placeholder="(555) 555-5555 or you@company.com">
+              </div>
+            </div>
+            <div class="assess-nav">
+              <button type="button" class="assess-back" id="assess-contact-back" aria-label="Previous question">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+              </button>
+              <button class="assess-submit" type="submit">See my results</button>
+            </div>
+          </div>
+
+          <div id="assess-thanks-view" tabindex="-1" hidden>
+            <p class="assess-kicker">YOUR RESULTS</p>
+            <p class="assess-score">You scored <em id="assess-score">0/21</em></p>
+            <p class="assess-thanks-copy">Thanks — we'll use this to tailor your demo. See you on the call.</p>
+          </div>
+        </div>
+      </form>
     </div>
   </section>
 
@@ -333,6 +455,135 @@ h1{margin-bottom:14px}
     v.addEventListener('ended',function(){if(document.fullscreenElement===v&&document.exitFullscreen)document.exitFullscreen();reset(f);});
     v.addEventListener('webkitendfullscreen',function(){if(v.ended)reset(f);});
   });
+})();
+</script>
+
+<script>
+(function(){
+  var QUESTIONS=[
+    "Do people find you at the top of Google Maps when searching for your service?",
+    "Do you have 50+ Google reviews, and do you ask every customer for one?",
+    "Does your website regularly turn visitors into booked jobs?",
+    "Is every call answered during the day?",
+    "Are calls answered after hours and on weekends?",
+    "Are calls still answered when you're on a job?",
+    "If a call is missed, is it called back within 5 minutes?",
+    "Is every new lead followed up until you get a yes or a no?",
+    "Do you follow up on every open estimate until it's booked or closed?",
+    "Do you re-market to past customers with maintenance reminders or check-ins?",
+    "Do you know which marketing actually brings in paying jobs?",
+    "Do you know your cost per booked job?",
+    "Can you track every job from the first call to a paid invoice?",
+    "Do invoices get paid on time without anyone chasing them?",
+    "Is your office keeping up with booking and paperwork, without feeling overloaded?",
+    "Do you use a system like Jobber, Housecall Pro, JobNimbus, or AccuLynx consistently?",
+    "Is your shop running on one system, rather than a patchwork of vendors?",
+    "Does the owner get evenings and weekends off?",
+    "Could you take on 30% more jobs without hiring more office staff?",
+    "Do you have a goal to grow revenue this year?",
+    "When a new customer calls, is the job booked into your system before they hang up?"
+  ];
+
+  var form=document.getElementById('predemo-form');
+  if(!form) return;
+
+  var answers=QUESTIONS.map(function(){ return null; });
+  var index=0;
+  var step=document.getElementById('assess-step');
+  var bar=document.getElementById('assess-bar');
+  var kicker=document.getElementById('assess-kicker');
+  var prompt=document.getElementById('assess-q');
+  var qView=document.getElementById('assess-question-view');
+  var cView=document.getElementById('assess-contact-view');
+  var tView=document.getElementById('assess-thanks-view');
+  var back=document.getElementById('assess-back');
+  var next=document.getElementById('assess-next');
+  var contactBack=document.getElementById('assess-contact-back');
+  var contact=form.elements.contact;
+  var radios=[].slice.call(form.querySelectorAll('input[name="assess-answer"]'));
+
+  function show(el, on){
+    if(!el) return;
+    if(on){ el.removeAttribute('hidden'); }
+    else { el.setAttribute('hidden',''); }
+  }
+
+  function setBar(n, total){
+    bar.style.width=((Math.min(n,total)/total)*100)+'%';
+  }
+
+  function renderQuestion(){
+    show(qView,true); show(cView,false); show(tView,false);
+    step.textContent='STEP 1: Answer each question with a simple YES or NO.';
+    kicker.textContent='QUESTION '+(index+1);
+    prompt.textContent=QUESTIONS[index];
+    setBar(index+1, QUESTIONS.length);
+    radios.forEach(function(r){ r.checked=answers[index]===r.value; });
+    back.disabled=index===0;
+    next.disabled=!answers[index];
+  }
+
+  function renderContact(){
+    show(qView,false); show(cView,true); show(tView,false);
+    step.textContent='STEP 2: Add your details so we can tailor the demo.';
+    setBar(QUESTIONS.length, QUESTIONS.length);
+    var nameInput=form.elements.name;
+    if(nameInput && nameInput.focus) nameInput.focus();
+  }
+
+  function score(){
+    return answers.reduce(function(n,a){ return n+(a==='yes'?1:0); },0);
+  }
+
+  radios.forEach(function(r){
+    r.addEventListener('change', function(){
+      answers[index]=r.value;
+      next.disabled=false;
+    });
+  });
+
+  back.addEventListener('click', function(){
+    if(index>0){ index--; renderQuestion(); }
+  });
+
+  next.addEventListener('click', function(){
+    if(!answers[index]) return;
+    if(index<QUESTIONS.length-1){ index++; renderQuestion(); }
+    else { renderContact(); }
+  });
+
+  contactBack.addEventListener('click', function(){
+    index=QUESTIONS.length-1;
+    renderQuestion();
+  });
+
+  if(contact){
+    contact.addEventListener('input', function(){ contact.setCustomValidity(''); });
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(cView.hasAttribute('hidden')) return;
+    if(contact){
+      var value=(contact.value||'').trim();
+      var looksEmail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+      var digits=value.replace(/\D/g,'').length;
+      if(!looksEmail && digits<7){
+        contact.setCustomValidity('Enter a phone number or email.');
+      } else {
+        contact.setCustomValidity('');
+      }
+    }
+    if(!form.reportValidity()) return;
+    document.getElementById('assess-score').textContent=score()+'/'+QUESTIONS.length;
+    show(qView,false); show(cView,false); show(tView,true);
+    step.textContent='YOUR RESULTS';
+    setBar(QUESTIONS.length, QUESTIONS.length);
+    tView.focus();
+    if(tView.scrollIntoView) tView.scrollIntoView({behavior:'smooth',block:'center'});
+  });
+
+  renderQuestion();
 })();
 </script>
 </body>
