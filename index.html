@@ -23,6 +23,7 @@
   --bg:#16272f; --nav:#2b3c44; --clay:#d66346; --clay-border:#da6b4f;
   --head:#d5d9da; --text:#f9f8f4db; --muted:#f9f8f4ad; --line:#f9f8f41f;
   --blue:#38a2bc; --yellow:#f2b53d; --purple:#9462db;
+  --sage:#E8F3EC;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -158,6 +159,8 @@ h1{margin-bottom:14px}
 /* Alternating light sections */
 .light{background:#fff;--head:#16272f;--text:#2b3c44;--muted:#16272fa6;--line:#16272f1f;color:var(--text)}
 .light .eyebrow b{color:var(--clay)}
+/* Soft sage band — no green in Cactus logo/CSS, so a light readable sage */
+.sage{background:var(--sage);--head:#16272f;--text:#2b3c44;--muted:#16272fa6;--line:#16272f1f;color:var(--text)}
 .cases{padding-top:100px}
 /* Gallery */
 .gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;grid-auto-flow:dense;gap:16px;max-width:1120px;margin:0 auto}
@@ -216,10 +219,10 @@ h1{margin-bottom:14px}
 .cover-by{display:block;margin-top:10px;color:#fff;opacity:.8;font:400 13px/1.35 Aeonik,Arial,sans-serif;letter-spacing:.01em;text-shadow:0 1px 8px rgba(0,0,0,.35);max-width:95%}
 
 /* Pre-demo questionnaire — 21-point assessment */
-.predemo{padding:88px 0 100px;background:var(--bg);text-align:center}
-.predemo h2{margin:0 auto 18px;max-width:920px;color:#fff;font-size:clamp(30px,4.2vw,52px);line-height:1.08}
-.predemo-step{margin:0 auto 40px;max-width:720px;color:var(--yellow);font:500 13px/1.5 Aeonik,Arial,sans-serif;text-transform:uppercase;letter-spacing:.12em}
-.assess-card{position:relative;max-width:680px;margin:0 auto;background:#fff;border-radius:20px;padding:44px 40px 28px;box-shadow:0 24px 60px -24px rgba(0,0,0,.45);text-align:left;overflow:hidden;min-height:420px;display:flex;flex-direction:column}
+.predemo{padding:88px 0 100px;background:#fff;border-top:1px solid #16272f14;text-align:center;--head:#16272f;--text:#2b3c44;--muted:#16272fa6;--line:#16272f1f;color:var(--text)}
+.predemo h2{margin:0 auto 18px;max-width:920px;color:#16272f;font-size:clamp(30px,4.2vw,52px);line-height:1.08}
+.predemo-step{margin:0 auto 40px;max-width:720px;color:var(--clay);font:500 13px/1.5 Aeonik,Arial,sans-serif;text-transform:uppercase;letter-spacing:.12em}
+.assess-card{position:relative;max-width:680px;margin:0 auto;background:#fff;border:1px solid #16272f1a;border-radius:20px;padding:44px 40px 28px;box-shadow:0 18px 44px -22px rgba(22,39,47,.28);text-align:left;overflow:hidden;min-height:420px;display:flex;flex-direction:column}
 .assess-progress{position:absolute;top:0;left:0;right:0;height:5px;background:#16272f14}
 .assess-progress span{display:block;height:100%;width:0;background:var(--clay);transition:width .3s ease}
 .assess-kicker{margin:0 0 14px;color:#16272f99;font:500 12px/1 Aeonik,Arial,sans-serif;text-transform:uppercase;letter-spacing:.14em}
@@ -367,7 +370,7 @@ h1{margin-bottom:14px}
     </div>
   </section>
 
-  <section class="faq" id="faq">
+  <section class="faq sage" id="faq">
     <div class="wrap">
       <h2>Frequently Asked <em>Questions</em></h2>
       <p class="step">Step 2: Watch these videos</p>
@@ -405,7 +408,7 @@ h1{margin-bottom:14px}
 
 </main>
 
-<footer>
+<footer class="sage">
   <div class="wrap foot">
     <span>© Cravd Inc. 2026. All rights reserved.</span>
     <nav>
