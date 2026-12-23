@@ -254,6 +254,7 @@ h1{margin-bottom:14px}
 /* Pre-demo questionnaire — 21-point assessment */
 .predemo{padding:88px 0 100px;text-align:center}
 .predemo h2{margin:0 auto 18px;max-width:920px;color:var(--sand);font-size:var(--fs-h2);line-height:1.04}
+.predemo-intro{max-width:720px;margin:0 auto 18px;color:var(--on-ink);font-size:var(--fs-body);line-height:1.6}
 .predemo-step{margin:0 auto 40px;max-width:720px}
 .assess-card{position:relative;max-width:680px;margin:0 auto;background:#fff;border-radius:20px;padding:44px 40px 28px;box-shadow:0 24px 60px -24px rgba(0,0,0,.45);text-align:left;overflow:hidden;min-height:420px;display:flex;flex-direction:column}
 .assess-progress{position:absolute;top:0;left:0;right:0;height:5px;background:#0d293014}
@@ -280,12 +281,46 @@ h1{margin-bottom:14px}
 .assess-fields input::placeholder{color:#0d293066}
 .assess-score{margin:0 0 12px;color:var(--slate);font:700 var(--fs-h2)/1.1 var(--title);letter-spacing:-.03em}
 .assess-score em{color:var(--clay);font-style:normal}
-.assess-thanks-copy{margin:0;color:var(--mute);font:400 var(--fs-body)/1.6 var(--body-font)}
+.assess-thanks-copy{margin:0 0 12px;color:var(--mute);font:400 var(--fs-body)/1.6 var(--body-font)}
+.assess-thanks-copy:last-child{margin-bottom:0}
+.assess-ring-wrap{position:relative;width:min(240px,72vw);height:min(240px,72vw);margin:4px auto 18px}
+.assess-ring{width:100%;height:100%;display:block;transform:rotate(-90deg);cursor:pointer}
+.assess-ring-track,.assess-ring-arc{fill:none;stroke-width:18}
+.assess-ring-track{stroke:#0d29301f}
+.assess-ring-arc{stroke:var(--clay);stroke-linecap:round;stroke-dasharray:490.09;stroke-dashoffset:490.09}
+.assess-ring-wrap:hover .assess-ring-arc,.assess-ring:focus-visible .assess-ring-arc{stroke:var(--clay-hover)}
+.assess-ring:focus{outline:none}
+.assess-ring:focus-visible{filter:drop-shadow(0 0 0.5px var(--clay))}
+.assess-ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;padding:28px}
+.assess-ring-yes{margin:0;color:var(--slate);font:700 clamp(2rem,5vw,2.75rem)/1 var(--title);letter-spacing:-.03em}
+.assess-ring-yes em{color:var(--clay);font-style:normal}
+.assess-ring-yes span{display:block;margin-top:6px;color:var(--mute);font:700 var(--fs-label)/1.2 var(--body-font);letter-spacing:.14em;text-transform:uppercase}
+.assess-ring-meta{margin:8px 0 0;color:var(--slate);font:400 14px/1.35 var(--body-font)}
+.assess-ring-hint{margin:0 0 16px;color:var(--mute);font:400 14px/1.45 var(--body-font);text-align:center}
+.assess-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.assess-filter{appearance:none;border:1.5px solid #0d293022;background:#fff;color:var(--slate);border-radius:999px;padding:8px 12px;font:700 13px/1 var(--body-font);cursor:pointer}
+.assess-filter:hover,.assess-filter:focus-visible{border-color:var(--slate)}
+.assess-filter[aria-pressed="true"]{border-color:var(--clay);background:rgba(214,99,70,.08);color:var(--slate)}
+.assess-cats{display:flex;flex-direction:column;gap:8px;margin:0 0 16px}
+.assess-cat{border:1.5px solid #0d293022;border-radius:12px;background:#fff;overflow:hidden}
+.assess-cat.is-open{border-color:var(--clay)}
+.assess-cat-btn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border:0;background:transparent;color:var(--slate);text-align:left;cursor:pointer;font:700 14px/1.3 var(--body-font)}
+.assess-cat-btn span{color:var(--mute);font-weight:400;white-space:nowrap}
+.assess-cat-btn span b{color:var(--clay);font-weight:700}
+.assess-cat-list{display:none;padding:0 14px 12px}
+.assess-cat.is-open .assess-cat-list{display:flex;flex-direction:column;gap:10px}
+.assess-review{padding-top:10px;border-top:1px solid #0d293014}
+.assess-review p{margin:0 0 8px;color:var(--slate);font:400 14px/1.4 var(--body-font)}
+.assess-review-toggles{display:flex;gap:8px}
+.assess-review-toggles button{flex:1;min-height:40px;border:1.5px solid #0d293022;border-radius:10px;background:#fff;color:var(--slate);font:700 14px/1 var(--body-font);cursor:pointer}
+.assess-review-toggles button[aria-pressed="true"]{border-color:var(--clay);background:rgba(214,99,70,.08)}
+.assess-review.is-gap p{color:var(--slate)}
 @media (max-width:700px){
   .predemo{padding:64px 0 80px}
   .assess-card{padding:36px 22px 22px;min-height:380px;border-radius:16px}
   .assess-choice{padding:14px 14px;font-size:17px}
   .assess-nav .btn{flex:1}
+  .assess-cat-btn{flex-direction:column;align-items:flex-start;gap:4px}
 }
 </style>
 </head>
@@ -322,7 +357,8 @@ h1{margin-bottom:14px}
   <section class="predemo ink" id="predemo">
     <div class="wrap">
       <h2>21-Point Growth Readiness Assessment</h2>
-      <p class="predemo-step" id="assess-step">STEP 1: Answer each question with a simple YES or NO.</p>
+      <p class="predemo-intro">Answer Yes or No. Each No marks a gap Cactus can close: answering and booking every call, responding to new leads in seconds, following up and winning back past customers, and showing which marketing is bringing in booked jobs. The more No answers you give, the more of that work Cactus can take on.</p>
+      <p class="predemo-step" id="assess-step">STEP 1: Answer each question with a simple YES or NO. A NO marks a gap.</p>
 
       <!--
         TODO: Connect this form to a backend before going live.
@@ -387,8 +423,25 @@ h1{margin-bottom:14px}
 
           <div id="assess-thanks-view" tabindex="-1" hidden>
             <p class="assess-kicker">YOUR RESULTS</p>
-            <p class="assess-score">You scored <em id="assess-score">0/21</em></p>
-            <p class="assess-thanks-copy">Thanks — we'll use this to tailor your demo. See you on the call.</p>
+            <div class="assess-ring-wrap">
+              <svg class="assess-ring" id="assess-ring" viewBox="0 0 200 200" role="img" tabindex="0" aria-labelledby="assess-ring-label">
+                <circle class="assess-ring-track" cx="100" cy="100" r="78"></circle>
+                <circle class="assess-ring-arc" id="assess-ring-arc" cx="100" cy="100" r="78"></circle>
+              </svg>
+              <div class="assess-ring-center">
+                <p class="assess-ring-yes"><em id="assess-yes-count">0</em><span>of 21 Yes</span></p>
+                <p class="assess-ring-meta" id="assess-ring-meta">0 gaps · 0% ready</p>
+              </div>
+            </div>
+            <p class="assess-ring-hint" id="assess-ring-label">The loop fills with each Yes. An incomplete ring shows gaps Cactus can close. Tap a category to review or change answers.</p>
+            <p class="assess-thanks-copy" id="assess-result-copy">Each No is a gap Cactus can close: answering and booking calls, responding to new leads in seconds, following up and winning back past customers, and showing which marketing is bringing in booked jobs.</p>
+            <div class="assess-filters" role="group" aria-label="Filter answers">
+              <button type="button" class="assess-filter" data-filter="all" aria-pressed="true">All answers</button>
+              <button type="button" class="assess-filter" data-filter="yes" aria-pressed="false">Yes</button>
+              <button type="button" class="assess-filter" data-filter="no" aria-pressed="false">Gaps</button>
+            </div>
+            <div class="assess-cats" id="assess-cats"></div>
+            <p class="assess-thanks-copy">Thanks. We'll use this to tailor your demo. See you on the call.</p>
           </div>
         </div>
       </form>
@@ -489,27 +542,27 @@ h1{margin-bottom:14px}
 <script>
 (function(){
   var QUESTIONS=[
-    "Do people find you at the top of Google Maps when searching for your service?",
-    "Do you have 50+ Google reviews, and do you ask every customer for one?",
-    "Does your website regularly turn visitors into booked jobs?",
-    "Is every call answered during the day?",
-    "Are calls answered after hours and on weekends?",
-    "Are calls still answered when you're on a job?",
-    "If a call is missed, is it called back within 5 minutes?",
-    "Is every new lead followed up until you get a yes or a no?",
-    "Do you follow up on every open estimate until it's booked or closed?",
-    "Do you re-market to past customers with maintenance reminders or check-ins?",
-    "Do you know which marketing actually brings in paying jobs?",
-    "Do you know your cost per booked job?",
-    "Can you track every job from the first call to a paid invoice?",
-    "Do invoices get paid on time without anyone chasing them?",
-    "Is your office keeping up with booking and paperwork, without feeling overloaded?",
-    "Do you use a system like Jobber, Housecall Pro, JobNimbus, or AccuLynx consistently?",
-    "Is your shop running on one system, rather than a patchwork of vendors?",
-    "Does the owner get evenings and weekends off?",
-    "Could you take on 30% more jobs without hiring more office staff?",
-    "Do you have a goal to grow revenue this year?",
-    "When a new customer calls, is the job booked into your system before they hang up?"
+    {cat:"Answering the phone and booking jobs", text:"Does every customer who calls your business get a live answer, even when you're busy on a job?"},
+    {cat:"Answering the phone and booking jobs", text:"Are calls that come in after hours, on weekends, or on holidays answered and booked?"},
+    {cat:"Answering the phone and booking jobs", text:"When two customers call at the same time, do both calls get answered?"},
+    {cat:"Answering the phone and booking jobs", text:"Do the customers who call you get booked on the spot, instead of being told someone will call them back?"},
+    {cat:"Answering the phone and booking jobs", text:"Are you confident that callers who can't get through don't just hang up and call another company?"},
+    {cat:"New leads and fast response", text:"When someone fills out a form on your website, do they hear back within seconds?"},
+    {cat:"New leads and fast response", text:"Do leads from Thumbtack, Google, or Facebook get a call back right away?"},
+    {cat:"New leads and fast response", text:"Does someone on your team reliably get back to every new lead the same day?"},
+    {cat:"New leads and fast response", text:"Can customers text your business and get a quick reply?"},
+    {cat:"New leads and fast response", text:"Can you see exactly how many leads you lose each month because nobody got back to them fast enough?"},
+    {cat:"Follow-up and winning back past customers", text:"Does every estimate you send get followed up until the customer says yes or no?"},
+    {cat:"Follow-up and winning back past customers", text:"When a lead goes quiet after the first call, does someone keep following up until they book?"},
+    {cat:"Follow-up and winning back past customers", text:"Do leads that slipped through the cracks a few weeks ago still get followed up?"},
+    {cat:"Follow-up and winning back past customers", text:"Do you regularly reach out to past customers to bring them back for more work?"},
+    {cat:"Follow-up and winning back past customers", text:"Does your team have the time to make outbound calls to past customers and open estimates?"},
+    {cat:"Follow-up and winning back past customers", text:"Do past customers hear from you before they need you again, like for a seasonal check-up or tune-up?"},
+    {cat:"Seeing what's working and knowing your results", text:"Can you clearly see which ads and lead sources are actually bringing in your booked jobs?"},
+    {cat:"Seeing what's working and knowing your results", text:"Do you know what's working and what's wasting money across Google, Facebook, Instagram, and Thumbtack?"},
+    {cat:"Seeing what's working and knowing your results", text:"Do you sit down every month and look at your booked jobs and the revenue you recovered?"},
+    {cat:"Seeing what's working and knowing your results", text:"Does the way you handle calls and leads connect with the job software you already use, so nobody has to re-enter everything?"},
+    {cat:"Your time", text:"Do you have enough time to do the work and sell jobs without calls, follow-ups, and chasing leads eating up your day?"}
   ];
 
   var form=document.getElementById('predemo-form');
@@ -529,6 +582,16 @@ h1{margin-bottom:14px}
   var contactBack=document.getElementById('assess-contact-back');
   var contact=form.elements.contact;
   var radios=[].slice.call(form.querySelectorAll('input[name="assess-answer"]'));
+  var ringArc=document.getElementById('assess-ring-arc');
+  var ring=document.getElementById('assess-ring');
+  var catsEl=document.getElementById('assess-cats');
+  var filterBtns=[].slice.call(form.querySelectorAll('.assess-filter'));
+  var RING_C=2*Math.PI*78;
+  var ringProgress=0;
+  var ringAnim=0;
+  var resultFilter='all';
+  var openCat=null;
+  var reduceMotion=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function show(el, on){
     if(!el) return;
@@ -542,9 +605,9 @@ h1{margin-bottom:14px}
 
   function renderQuestion(){
     show(qView,true); show(cView,false); show(tView,false);
-    step.textContent='STEP 1: Answer each question with a simple YES or NO.';
-    kicker.textContent='QUESTION '+(index+1);
-    prompt.textContent=QUESTIONS[index];
+    step.textContent='STEP 1: Answer each question with a simple YES or NO. A NO marks a gap.';
+    kicker.textContent='QUESTION '+(index+1)+' · '+QUESTIONS[index].cat;
+    prompt.textContent=QUESTIONS[index].text;
     setBar(index+1, QUESTIONS.length);
     radios.forEach(function(r){ r.checked=answers[index]===r.value; });
     back.disabled=index===0;
@@ -559,8 +622,110 @@ h1{margin-bottom:14px}
     if(nameInput && nameInput.focus) nameInput.focus();
   }
 
-  function score(){
+  function gapCount(){
+    return answers.reduce(function(n,a){ return n+(a==='no'?1:0); },0);
+  }
+
+  function yesCount(){
     return answers.reduce(function(n,a){ return n+(a==='yes'?1:0); },0);
+  }
+
+  function resultCopy(gaps){
+    if(gaps<=3){
+      return 'Your answers show you already cover most of this. On the demo we will still walk through how Cactus answers and books calls, responds to new leads in seconds, follows up and wins back past customers, and shows which marketing is bringing in booked jobs.';
+    }
+    if(gaps<=10){
+      return 'Several of your answers point to gaps Cactus is built to close. Cactus answers and books calls, gets back to new leads in seconds, follows up until the job is won or lost, wins back past customers, and shows which ads and lead sources are bringing in booked jobs.';
+    }
+    return 'Most of your answers point to gaps Cactus is built to close. Cactus answers and books every call, responds to new leads in seconds, keeps following up and winning back past customers, and shows which marketing is actually bringing in booked jobs. We will use this to tailor your demo.';
+  }
+
+  function categoryGroups(){
+    var groups=[];
+    var seen={};
+    QUESTIONS.forEach(function(q,i){
+      if(!seen[q.cat]){
+        seen[q.cat]={name:q.cat, items:[]};
+        groups.push(seen[q.cat]);
+      }
+      seen[q.cat].items.push(i);
+    });
+    return groups;
+  }
+
+  function paintRing(progress, yesShown){
+    var gaps=QUESTIONS.length-yesShown;
+    var pct=Math.round((yesShown/QUESTIONS.length)*100);
+    var draw=progress;
+    if(yesCount()===0 && progress<=0.001) draw=0.018;
+    if(progress>=0.999){
+      ringArc.style.strokeLinecap='butt';
+      ringArc.style.strokeDashoffset='0';
+    } else {
+      ringArc.style.strokeLinecap='round';
+      ringArc.style.strokeDashoffset=String(RING_C*(1-draw));
+    }
+    ringProgress=progress;
+    document.getElementById('assess-yes-count').textContent=String(yesShown);
+    document.getElementById('assess-ring-meta').textContent=gaps+' gaps · '+pct+'% ready';
+    ring.setAttribute('aria-label', yesShown+' of 21 Yes, '+gaps+' gaps. The loop is '+pct+' percent complete.');
+  }
+
+  function animateRing(from, to){
+    if(ringAnim) cancelAnimationFrame(ringAnim);
+    var targetYes=Math.round(to*QUESTIONS.length);
+    if(reduceMotion){
+      paintRing(to, targetYes);
+      return;
+    }
+    var start=null;
+    var duration=1100;
+    function ease(t){ return 1-Math.pow(1-t,3); }
+    function frame(ts){
+      if(start===null) start=ts;
+      var t=Math.min(1,(ts-start)/duration);
+      var p=from+(to-from)*ease(t);
+      var shown=Math.round(p*QUESTIONS.length);
+      paintRing(p, shown);
+      if(t<1) ringAnim=requestAnimationFrame(frame);
+      else {
+        ringAnim=0;
+        paintRing(to, targetYes);
+      }
+    }
+    ringAnim=requestAnimationFrame(frame);
+  }
+
+  function renderBreakdown(){
+    var html='';
+    categoryGroups().forEach(function(group){
+      var yes=0, no=0;
+      var rows='';
+      group.items.forEach(function(i){
+        var a=answers[i];
+        if(a==='yes') yes++;
+        if(a==='no') no++;
+        if(resultFilter==='yes' && a!=='yes') return;
+        if(resultFilter==='no' && a!=='no') return;
+        rows+='<div class="assess-review'+(a==='no'?' is-gap':'')+'"><p>'+QUESTIONS[i].text+'</p><div class="assess-review-toggles"><button type="button" data-q="'+i+'" data-answer="yes" aria-pressed="'+(a==='yes')+'">Yes</button><button type="button" data-q="'+i+'" data-answer="no" aria-pressed="'+(a==='no')+'">No</button></div></div>';
+      });
+      if(resultFilter!=='all' && !rows) return;
+      var open=openCat===group.name;
+      html+='<div class="assess-cat'+(open?' is-open':'')+'"><button type="button" class="assess-cat-btn" data-cat="'+group.name.replace(/"/g,'&quot;')+'" aria-expanded="'+open+'"><strong>'+group.name+'</strong><span><b>'+yes+' Yes</b> · '+no+' gaps</span></button><div class="assess-cat-list">'+rows+'</div></div>';
+    });
+    catsEl.innerHTML=html || '<p class="assess-thanks-copy">No answers match this filter.</p>';
+  }
+
+  function showResults(fromZero){
+    var yes=yesCount();
+    var gaps=gapCount();
+    var target=yes/QUESTIONS.length;
+    document.getElementById('assess-result-copy').textContent=resultCopy(gaps);
+    renderBreakdown();
+    show(qView,false); show(cView,false); show(tView,true);
+    step.textContent='YOUR RESULTS';
+    setBar(QUESTIONS.length, QUESTIONS.length);
+    animateRing(fromZero?0:ringProgress, target);
   }
 
   radios.forEach(function(r){
@@ -603,13 +768,52 @@ h1{margin-bottom:14px}
       }
     }
     if(!form.reportValidity()) return;
-    document.getElementById('assess-score').textContent=score()+'/'+QUESTIONS.length;
-    show(qView,false); show(cView,false); show(tView,true);
-    step.textContent='YOUR RESULTS';
-    setBar(QUESTIONS.length, QUESTIONS.length);
+    showResults(true);
     tView.focus();
     if(tView.scrollIntoView) tView.scrollIntoView({behavior:'smooth',block:'center'});
   });
+
+  filterBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      resultFilter=btn.getAttribute('data-filter');
+      filterBtns.forEach(function(b){ b.setAttribute('aria-pressed', b===btn ? 'true' : 'false'); });
+      renderBreakdown();
+    });
+  });
+
+  catsEl.addEventListener('click', function(e){
+    var catBtn=e.target.closest('.assess-cat-btn');
+    if(catBtn){
+      var name=catBtn.getAttribute('data-cat');
+      openCat=openCat===name ? null : name;
+      renderBreakdown();
+      return;
+    }
+    var ansBtn=e.target.closest('[data-q]');
+    if(!ansBtn) return;
+    var qi=Number(ansBtn.getAttribute('data-q'));
+    var nextAnswer=ansBtn.getAttribute('data-answer');
+    if(answers[qi]===nextAnswer) return;
+    answers[qi]=nextAnswer;
+    showResults(false);
+  });
+
+  ring.addEventListener('click', function(){
+    resultFilter=resultFilter==='no' ? 'yes' : 'no';
+    filterBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-filter')===resultFilter ? 'true' : 'false'); });
+    renderBreakdown();
+  });
+  ring.addEventListener('keydown', function(e){
+    if(e.key==='Enter' || e.key===' '){
+      e.preventDefault();
+      ring.click();
+    }
+  });
+
+  if(ringArc){
+    ringArc.style.strokeDasharray=String(RING_C);
+    ringArc.style.strokeDashoffset=String(RING_C);
+  }
 
   renderQuestion();
 })();
