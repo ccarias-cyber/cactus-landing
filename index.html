@@ -254,6 +254,7 @@ h1{margin-bottom:14px}
 /* Pre-demo questionnaire — 21-point assessment */
 .predemo{padding:88px 0 100px;text-align:center}
 .predemo h2{margin:0 auto 18px;max-width:920px;color:var(--sand);font-size:var(--fs-h2);line-height:1.04}
+.predemo-intro{max-width:720px;margin:0 auto 18px;color:var(--on-ink);font-size:var(--fs-body);line-height:1.6}
 .predemo-step{margin:0 auto 40px;max-width:720px}
 .assess-card{position:relative;max-width:680px;margin:0 auto;background:#fff;border-radius:20px;padding:44px 40px 28px;box-shadow:0 24px 60px -24px rgba(0,0,0,.45);text-align:left;overflow:hidden;min-height:420px;display:flex;flex-direction:column}
 .assess-progress{position:absolute;top:0;left:0;right:0;height:5px;background:#0d293014}
@@ -280,7 +281,8 @@ h1{margin-bottom:14px}
 .assess-fields input::placeholder{color:#0d293066}
 .assess-score{margin:0 0 12px;color:var(--slate);font:700 var(--fs-h2)/1.1 var(--title);letter-spacing:-.03em}
 .assess-score em{color:var(--clay);font-style:normal}
-.assess-thanks-copy{margin:0;color:var(--mute);font:400 var(--fs-body)/1.6 var(--body-font)}
+.assess-thanks-copy{margin:0 0 12px;color:var(--mute);font:400 var(--fs-body)/1.6 var(--body-font)}
+.assess-thanks-copy:last-child{margin-bottom:0}
 @media (max-width:700px){
   .predemo{padding:64px 0 80px}
   .assess-card{padding:36px 22px 22px;min-height:380px;border-radius:16px}
@@ -322,7 +324,8 @@ h1{margin-bottom:14px}
   <section class="predemo ink" id="predemo">
     <div class="wrap">
       <h2>21-Point Growth Readiness Assessment</h2>
-      <p class="predemo-step" id="assess-step">STEP 1: Answer each question with a simple YES or NO.</p>
+      <p class="predemo-intro">Answer Yes or No. Each No marks a gap Cactus can close: answering and booking every call, responding to new leads in seconds, following up and winning back past customers, and showing which marketing is bringing in booked jobs. The more No answers you give, the more of that work Cactus can take on.</p>
+      <p class="predemo-step" id="assess-step">STEP 1: Answer each question with a simple YES or NO. A NO marks a gap.</p>
 
       <!--
         TODO: Connect this form to a backend before going live.
@@ -387,8 +390,9 @@ h1{margin-bottom:14px}
 
           <div id="assess-thanks-view" tabindex="-1" hidden>
             <p class="assess-kicker">YOUR RESULTS</p>
-            <p class="assess-score">You scored <em id="assess-score">0/21</em></p>
-            <p class="assess-thanks-copy">Thanks — we'll use this to tailor your demo. See you on the call.</p>
+            <p class="assess-score">You marked <em id="assess-score">0 of 21</em> gaps</p>
+            <p class="assess-thanks-copy" id="assess-result-copy">Each No is a gap Cactus can close: answering and booking calls, responding to new leads in seconds, following up and winning back past customers, and showing which marketing is bringing in booked jobs.</p>
+            <p class="assess-thanks-copy">Thanks. We'll use this to tailor your demo. See you on the call.</p>
           </div>
         </div>
       </form>
@@ -489,27 +493,27 @@ h1{margin-bottom:14px}
 <script>
 (function(){
   var QUESTIONS=[
-    "Do people find you at the top of Google Maps when searching for your service?",
-    "Do you have 50+ Google reviews, and do you ask every customer for one?",
-    "Does your website regularly turn visitors into booked jobs?",
-    "Is every call answered during the day?",
-    "Are calls answered after hours and on weekends?",
-    "Are calls still answered when you're on a job?",
-    "If a call is missed, is it called back within 5 minutes?",
-    "Is every new lead followed up until you get a yes or a no?",
-    "Do you follow up on every open estimate until it's booked or closed?",
-    "Do you re-market to past customers with maintenance reminders or check-ins?",
-    "Do you know which marketing actually brings in paying jobs?",
-    "Do you know your cost per booked job?",
-    "Can you track every job from the first call to a paid invoice?",
-    "Do invoices get paid on time without anyone chasing them?",
-    "Is your office keeping up with booking and paperwork, without feeling overloaded?",
-    "Do you use a system like Jobber, Housecall Pro, JobNimbus, or AccuLynx consistently?",
-    "Is your shop running on one system, rather than a patchwork of vendors?",
-    "Does the owner get evenings and weekends off?",
-    "Could you take on 30% more jobs without hiring more office staff?",
-    "Do you have a goal to grow revenue this year?",
-    "When a new customer calls, is the job booked into your system before they hang up?"
+    {cat:"Answering the phone and booking jobs", text:"Does every customer who calls your business get a live answer, even when you're busy on a job?"},
+    {cat:"Answering the phone and booking jobs", text:"Are calls that come in after hours, on weekends, or on holidays answered and booked?"},
+    {cat:"Answering the phone and booking jobs", text:"When two customers call at the same time, do both calls get answered?"},
+    {cat:"Answering the phone and booking jobs", text:"Do the customers who call you get booked on the spot, instead of being told someone will call them back?"},
+    {cat:"Answering the phone and booking jobs", text:"Are you confident that callers who can't get through don't just hang up and call another company?"},
+    {cat:"New leads and fast response", text:"When someone fills out a form on your website, do they hear back within seconds?"},
+    {cat:"New leads and fast response", text:"Do leads from Thumbtack, Google, or Facebook get a call back right away?"},
+    {cat:"New leads and fast response", text:"Does someone on your team reliably get back to every new lead the same day?"},
+    {cat:"New leads and fast response", text:"Can customers text your business and get a quick reply?"},
+    {cat:"New leads and fast response", text:"Can you see exactly how many leads you lose each month because nobody got back to them fast enough?"},
+    {cat:"Follow-up and winning back past customers", text:"Does every estimate you send get followed up until the customer says yes or no?"},
+    {cat:"Follow-up and winning back past customers", text:"When a lead goes quiet after the first call, does someone keep following up until they book?"},
+    {cat:"Follow-up and winning back past customers", text:"Do leads that slipped through the cracks a few weeks ago still get followed up?"},
+    {cat:"Follow-up and winning back past customers", text:"Do you regularly reach out to past customers to bring them back for more work?"},
+    {cat:"Follow-up and winning back past customers", text:"Does your team have the time to make outbound calls to past customers and open estimates?"},
+    {cat:"Follow-up and winning back past customers", text:"Do past customers hear from you before they need you again, like for a seasonal check-up or tune-up?"},
+    {cat:"Seeing what's working and knowing your results", text:"Can you clearly see which ads and lead sources are actually bringing in your booked jobs?"},
+    {cat:"Seeing what's working and knowing your results", text:"Do you know what's working and what's wasting money across Google, Facebook, Instagram, and Thumbtack?"},
+    {cat:"Seeing what's working and knowing your results", text:"Do you sit down every month and look at your booked jobs and the revenue you recovered?"},
+    {cat:"Seeing what's working and knowing your results", text:"Does the way you handle calls and leads connect with the job software you already use, so nobody has to re-enter everything?"},
+    {cat:"Your time", text:"Do you have enough time to do the work and sell jobs without calls, follow-ups, and chasing leads eating up your day?"}
   ];
 
   var form=document.getElementById('predemo-form');
@@ -542,9 +546,9 @@ h1{margin-bottom:14px}
 
   function renderQuestion(){
     show(qView,true); show(cView,false); show(tView,false);
-    step.textContent='STEP 1: Answer each question with a simple YES or NO.';
-    kicker.textContent='QUESTION '+(index+1);
-    prompt.textContent=QUESTIONS[index];
+    step.textContent='STEP 1: Answer each question with a simple YES or NO. A NO marks a gap.';
+    kicker.textContent='QUESTION '+(index+1)+' · '+QUESTIONS[index].cat;
+    prompt.textContent=QUESTIONS[index].text;
     setBar(index+1, QUESTIONS.length);
     radios.forEach(function(r){ r.checked=answers[index]===r.value; });
     back.disabled=index===0;
@@ -559,8 +563,18 @@ h1{margin-bottom:14px}
     if(nameInput && nameInput.focus) nameInput.focus();
   }
 
-  function score(){
-    return answers.reduce(function(n,a){ return n+(a==='yes'?1:0); },0);
+  function gapCount(){
+    return answers.reduce(function(n,a){ return n+(a==='no'?1:0); },0);
+  }
+
+  function resultCopy(gaps){
+    if(gaps<=3){
+      return 'Your answers show you already cover most of this. On the demo we will still walk through how Cactus answers and books calls, responds to new leads in seconds, follows up and wins back past customers, and shows which marketing is bringing in booked jobs.';
+    }
+    if(gaps<=10){
+      return 'Several of your answers point to gaps Cactus is built to close. Cactus answers and books calls, gets back to new leads in seconds, follows up until the job is won or lost, wins back past customers, and shows which ads and lead sources are bringing in booked jobs.';
+    }
+    return 'Most of your answers point to gaps Cactus is built to close. Cactus answers and books every call, responds to new leads in seconds, keeps following up and winning back past customers, and shows which marketing is actually bringing in booked jobs. We will use this to tailor your demo.';
   }
 
   radios.forEach(function(r){
@@ -603,7 +617,9 @@ h1{margin-bottom:14px}
       }
     }
     if(!form.reportValidity()) return;
-    document.getElementById('assess-score').textContent=score()+'/'+QUESTIONS.length;
+    var gaps=gapCount();
+    document.getElementById('assess-score').textContent=gaps+' of '+QUESTIONS.length;
+    document.getElementById('assess-result-copy').textContent=resultCopy(gaps);
     show(qView,false); show(cView,false); show(tView,true);
     step.textContent='YOUR RESULTS';
     setBar(QUESTIONS.length, QUESTIONS.length);
