@@ -283,11 +283,44 @@ h1{margin-bottom:14px}
 .assess-score em{color:var(--clay);font-style:normal}
 .assess-thanks-copy{margin:0 0 12px;color:var(--mute);font:400 var(--fs-body)/1.6 var(--body-font)}
 .assess-thanks-copy:last-child{margin-bottom:0}
+.assess-ring-wrap{position:relative;width:min(240px,72vw);height:min(240px,72vw);margin:4px auto 18px}
+.assess-ring{width:100%;height:100%;display:block;transform:rotate(-90deg);cursor:pointer}
+.assess-ring-track,.assess-ring-arc{fill:none;stroke-width:18}
+.assess-ring-track{stroke:#0d29301f}
+.assess-ring-arc{stroke:var(--clay);stroke-linecap:round;stroke-dasharray:490.09;stroke-dashoffset:490.09}
+.assess-ring-wrap:hover .assess-ring-arc,.assess-ring:focus-visible .assess-ring-arc{stroke:var(--clay-hover)}
+.assess-ring:focus{outline:none}
+.assess-ring:focus-visible{filter:drop-shadow(0 0 0.5px var(--clay))}
+.assess-ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;padding:28px}
+.assess-ring-yes{margin:0;color:var(--slate);font:700 clamp(2rem,5vw,2.75rem)/1 var(--title);letter-spacing:-.03em}
+.assess-ring-yes em{color:var(--clay);font-style:normal}
+.assess-ring-yes span{display:block;margin-top:6px;color:var(--mute);font:700 var(--fs-label)/1.2 var(--body-font);letter-spacing:.14em;text-transform:uppercase}
+.assess-ring-meta{margin:8px 0 0;color:var(--slate);font:400 14px/1.35 var(--body-font)}
+.assess-ring-hint{margin:0 0 16px;color:var(--mute);font:400 14px/1.45 var(--body-font);text-align:center}
+.assess-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.assess-filter{appearance:none;border:1.5px solid #0d293022;background:#fff;color:var(--slate);border-radius:999px;padding:8px 12px;font:700 13px/1 var(--body-font);cursor:pointer}
+.assess-filter:hover,.assess-filter:focus-visible{border-color:var(--slate)}
+.assess-filter[aria-pressed="true"]{border-color:var(--clay);background:rgba(214,99,70,.08);color:var(--slate)}
+.assess-cats{display:flex;flex-direction:column;gap:8px;margin:0 0 16px}
+.assess-cat{border:1.5px solid #0d293022;border-radius:12px;background:#fff;overflow:hidden}
+.assess-cat.is-open{border-color:var(--clay)}
+.assess-cat-btn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border:0;background:transparent;color:var(--slate);text-align:left;cursor:pointer;font:700 14px/1.3 var(--body-font)}
+.assess-cat-btn span{color:var(--mute);font-weight:400;white-space:nowrap}
+.assess-cat-btn span b{color:var(--clay);font-weight:700}
+.assess-cat-list{display:none;padding:0 14px 12px}
+.assess-cat.is-open .assess-cat-list{display:flex;flex-direction:column;gap:10px}
+.assess-review{padding-top:10px;border-top:1px solid #0d293014}
+.assess-review p{margin:0 0 8px;color:var(--slate);font:400 14px/1.4 var(--body-font)}
+.assess-review-toggles{display:flex;gap:8px}
+.assess-review-toggles button{flex:1;min-height:40px;border:1.5px solid #0d293022;border-radius:10px;background:#fff;color:var(--slate);font:700 14px/1 var(--body-font);cursor:pointer}
+.assess-review-toggles button[aria-pressed="true"]{border-color:var(--clay);background:rgba(214,99,70,.08)}
+.assess-review.is-gap p{color:var(--slate)}
 @media (max-width:700px){
   .predemo{padding:64px 0 80px}
   .assess-card{padding:36px 22px 22px;min-height:380px;border-radius:16px}
   .assess-choice{padding:14px 14px;font-size:17px}
   .assess-nav .btn{flex:1}
+  .assess-cat-btn{flex-direction:column;align-items:flex-start;gap:4px}
 }
 </style>
 </head>
@@ -390,8 +423,24 @@ h1{margin-bottom:14px}
 
           <div id="assess-thanks-view" tabindex="-1" hidden>
             <p class="assess-kicker">YOUR RESULTS</p>
-            <p class="assess-score">You marked <em id="assess-score">0 of 21</em> gaps</p>
+            <div class="assess-ring-wrap">
+              <svg class="assess-ring" id="assess-ring" viewBox="0 0 200 200" role="img" tabindex="0" aria-labelledby="assess-ring-label">
+                <circle class="assess-ring-track" cx="100" cy="100" r="78"></circle>
+                <circle class="assess-ring-arc" id="assess-ring-arc" cx="100" cy="100" r="78"></circle>
+              </svg>
+              <div class="assess-ring-center">
+                <p class="assess-ring-yes"><em id="assess-yes-count">0</em><span>of 21 Yes</span></p>
+                <p class="assess-ring-meta" id="assess-ring-meta">0 gaps · 0% ready</p>
+              </div>
+            </div>
+            <p class="assess-ring-hint" id="assess-ring-label">The loop fills with each Yes. An incomplete ring shows gaps Cactus can close. Tap a category to review or change answers.</p>
             <p class="assess-thanks-copy" id="assess-result-copy">Each No is a gap Cactus can close: answering and booking calls, responding to new leads in seconds, following up and winning back past customers, and showing which marketing is bringing in booked jobs.</p>
+            <div class="assess-filters" role="group" aria-label="Filter answers">
+              <button type="button" class="assess-filter" data-filter="all" aria-pressed="true">All answers</button>
+              <button type="button" class="assess-filter" data-filter="yes" aria-pressed="false">Yes</button>
+              <button type="button" class="assess-filter" data-filter="no" aria-pressed="false">Gaps</button>
+            </div>
+            <div class="assess-cats" id="assess-cats"></div>
             <p class="assess-thanks-copy">Thanks. We'll use this to tailor your demo. See you on the call.</p>
           </div>
         </div>
@@ -533,6 +582,16 @@ h1{margin-bottom:14px}
   var contactBack=document.getElementById('assess-contact-back');
   var contact=form.elements.contact;
   var radios=[].slice.call(form.querySelectorAll('input[name="assess-answer"]'));
+  var ringArc=document.getElementById('assess-ring-arc');
+  var ring=document.getElementById('assess-ring');
+  var catsEl=document.getElementById('assess-cats');
+  var filterBtns=[].slice.call(form.querySelectorAll('.assess-filter'));
+  var RING_C=2*Math.PI*78;
+  var ringProgress=0;
+  var ringAnim=0;
+  var resultFilter='all';
+  var openCat=null;
+  var reduceMotion=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function show(el, on){
     if(!el) return;
@@ -567,6 +626,10 @@ h1{margin-bottom:14px}
     return answers.reduce(function(n,a){ return n+(a==='no'?1:0); },0);
   }
 
+  function yesCount(){
+    return answers.reduce(function(n,a){ return n+(a==='yes'?1:0); },0);
+  }
+
   function resultCopy(gaps){
     if(gaps<=3){
       return 'Your answers show you already cover most of this. On the demo we will still walk through how Cactus answers and books calls, responds to new leads in seconds, follows up and wins back past customers, and shows which marketing is bringing in booked jobs.';
@@ -575,6 +638,94 @@ h1{margin-bottom:14px}
       return 'Several of your answers point to gaps Cactus is built to close. Cactus answers and books calls, gets back to new leads in seconds, follows up until the job is won or lost, wins back past customers, and shows which ads and lead sources are bringing in booked jobs.';
     }
     return 'Most of your answers point to gaps Cactus is built to close. Cactus answers and books every call, responds to new leads in seconds, keeps following up and winning back past customers, and shows which marketing is actually bringing in booked jobs. We will use this to tailor your demo.';
+  }
+
+  function categoryGroups(){
+    var groups=[];
+    var seen={};
+    QUESTIONS.forEach(function(q,i){
+      if(!seen[q.cat]){
+        seen[q.cat]={name:q.cat, items:[]};
+        groups.push(seen[q.cat]);
+      }
+      seen[q.cat].items.push(i);
+    });
+    return groups;
+  }
+
+  function paintRing(progress, yesShown){
+    var gaps=QUESTIONS.length-yesShown;
+    var pct=Math.round((yesShown/QUESTIONS.length)*100);
+    var draw=progress;
+    if(yesCount()===0 && progress<=0.001) draw=0.018;
+    if(progress>=0.999){
+      ringArc.style.strokeLinecap='butt';
+      ringArc.style.strokeDashoffset='0';
+    } else {
+      ringArc.style.strokeLinecap='round';
+      ringArc.style.strokeDashoffset=String(RING_C*(1-draw));
+    }
+    ringProgress=progress;
+    document.getElementById('assess-yes-count').textContent=String(yesShown);
+    document.getElementById('assess-ring-meta').textContent=gaps+' gaps · '+pct+'% ready';
+    ring.setAttribute('aria-label', yesShown+' of 21 Yes, '+gaps+' gaps. The loop is '+pct+' percent complete.');
+  }
+
+  function animateRing(from, to){
+    if(ringAnim) cancelAnimationFrame(ringAnim);
+    var targetYes=Math.round(to*QUESTIONS.length);
+    if(reduceMotion){
+      paintRing(to, targetYes);
+      return;
+    }
+    var start=null;
+    var duration=1100;
+    function ease(t){ return 1-Math.pow(1-t,3); }
+    function frame(ts){
+      if(start===null) start=ts;
+      var t=Math.min(1,(ts-start)/duration);
+      var p=from+(to-from)*ease(t);
+      var shown=Math.round(p*QUESTIONS.length);
+      paintRing(p, shown);
+      if(t<1) ringAnim=requestAnimationFrame(frame);
+      else {
+        ringAnim=0;
+        paintRing(to, targetYes);
+      }
+    }
+    ringAnim=requestAnimationFrame(frame);
+  }
+
+  function renderBreakdown(){
+    var html='';
+    categoryGroups().forEach(function(group){
+      var yes=0, no=0;
+      var rows='';
+      group.items.forEach(function(i){
+        var a=answers[i];
+        if(a==='yes') yes++;
+        if(a==='no') no++;
+        if(resultFilter==='yes' && a!=='yes') return;
+        if(resultFilter==='no' && a!=='no') return;
+        rows+='<div class="assess-review'+(a==='no'?' is-gap':'')+'"><p>'+QUESTIONS[i].text+'</p><div class="assess-review-toggles"><button type="button" data-q="'+i+'" data-answer="yes" aria-pressed="'+(a==='yes')+'">Yes</button><button type="button" data-q="'+i+'" data-answer="no" aria-pressed="'+(a==='no')+'">No</button></div></div>';
+      });
+      if(resultFilter!=='all' && !rows) return;
+      var open=openCat===group.name;
+      html+='<div class="assess-cat'+(open?' is-open':'')+'"><button type="button" class="assess-cat-btn" data-cat="'+group.name.replace(/"/g,'&quot;')+'" aria-expanded="'+open+'"><strong>'+group.name+'</strong><span><b>'+yes+' Yes</b> · '+no+' gaps</span></button><div class="assess-cat-list">'+rows+'</div></div>';
+    });
+    catsEl.innerHTML=html || '<p class="assess-thanks-copy">No answers match this filter.</p>';
+  }
+
+  function showResults(fromZero){
+    var yes=yesCount();
+    var gaps=gapCount();
+    var target=yes/QUESTIONS.length;
+    document.getElementById('assess-result-copy').textContent=resultCopy(gaps);
+    renderBreakdown();
+    show(qView,false); show(cView,false); show(tView,true);
+    step.textContent='YOUR RESULTS';
+    setBar(QUESTIONS.length, QUESTIONS.length);
+    animateRing(fromZero?0:ringProgress, target);
   }
 
   radios.forEach(function(r){
@@ -617,15 +768,52 @@ h1{margin-bottom:14px}
       }
     }
     if(!form.reportValidity()) return;
-    var gaps=gapCount();
-    document.getElementById('assess-score').textContent=gaps+' of '+QUESTIONS.length;
-    document.getElementById('assess-result-copy').textContent=resultCopy(gaps);
-    show(qView,false); show(cView,false); show(tView,true);
-    step.textContent='YOUR RESULTS';
-    setBar(QUESTIONS.length, QUESTIONS.length);
+    showResults(true);
     tView.focus();
     if(tView.scrollIntoView) tView.scrollIntoView({behavior:'smooth',block:'center'});
   });
+
+  filterBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      resultFilter=btn.getAttribute('data-filter');
+      filterBtns.forEach(function(b){ b.setAttribute('aria-pressed', b===btn ? 'true' : 'false'); });
+      renderBreakdown();
+    });
+  });
+
+  catsEl.addEventListener('click', function(e){
+    var catBtn=e.target.closest('.assess-cat-btn');
+    if(catBtn){
+      var name=catBtn.getAttribute('data-cat');
+      openCat=openCat===name ? null : name;
+      renderBreakdown();
+      return;
+    }
+    var ansBtn=e.target.closest('[data-q]');
+    if(!ansBtn) return;
+    var qi=Number(ansBtn.getAttribute('data-q'));
+    var nextAnswer=ansBtn.getAttribute('data-answer');
+    if(answers[qi]===nextAnswer) return;
+    answers[qi]=nextAnswer;
+    showResults(false);
+  });
+
+  ring.addEventListener('click', function(){
+    resultFilter=resultFilter==='no' ? 'yes' : 'no';
+    filterBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-filter')===resultFilter ? 'true' : 'false'); });
+    renderBreakdown();
+  });
+  ring.addEventListener('keydown', function(e){
+    if(e.key==='Enter' || e.key===' '){
+      e.preventDefault();
+      ring.click();
+    }
+  });
+
+  if(ringArc){
+    ringArc.style.strokeDasharray=String(RING_C);
+    ringArc.style.strokeDashoffset=String(RING_C);
+  }
 
   renderQuestion();
 })();
